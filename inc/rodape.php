@@ -10,7 +10,7 @@
           <ul class="space-y-1 text-sm">
             <li><a href="eventos.php?periodo=hoje" class="hover:underline">Hoje</a></li>
             <li><a href="eventos.php?periodo=fim-de-semana" class="hover:underline">Este fim de semana</a></li>
-            <li><a href="eventos.php?gratuito=1" class="hover:underline">Gratuitos</a></li>
+            <li><a href="eventos.php?preco=gratis" class="hover:underline">Gratuitos</a></li>
           </ul>
         </div>
         <div class="space-y-2">

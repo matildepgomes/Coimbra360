@@ -30,13 +30,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar · Gestão Coimbra 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="../css/output.css">
   <link rel="stylesheet" href="../css/coimbra.css">
 </head>
 <body class="fundo-creme texto-grafite antialiased">
   <main class="mx-auto max-w-md px-4 py-16 space-y-6">
-    <a href="../index.php"><img src="../imagens/logo/coimbra-360.png" alt="Coimbra 360, página inicial" class="logo"></a>
+    <a href="../index.php"><img src="../imagens/logo/coimbra-360.png" width="140" height="40" alt="Coimbra 360, página inicial" class="logo"></a>
     <div class="space-y-1">
       <h1 class="text-3xl">Área de gestão</h1>
       <p class="text-slate-500">Entra para aprovar eventos, oportunidades e ver candidaturas.</p>

@@ -37,8 +37,7 @@ require __DIR__ . '/inc/cabecalho.php';
   <main class="space-y-10">
 
     <section id="destaque">
-      <img src="imagens/coimbra-mondego.jpg" fetchpriority="high" alt="Coimbra vista do Mondego, com a Alta, a Universidade e a ponte de Santa Clara">   <img src="imagens/coimbra-mondego.jpg" alt="Coimbra vista do Mondego, com a Alta, a Universidade e a ponte de Santa Clara">
-      <div class="destaque-sombra"></div>
+      <img src="imagens/coimbra-mondego.jpg" fetchpriority="high" alt="Coimbra vista do Mondego, com a Alta, a Universidade e a ponte de Santa Clara">      <div class="destaque-sombra"></div>
       <div class="destaque-texto">
         <p class="text-xs uppercase tracking-widest font-semibold">Coimbra, <?= e(data_extenso($hoje)) ?></p>
         <h1 class="destaque-titulo">Coimbra acontece <span class="italic">aqui.</span></h1>

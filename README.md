@@ -26,16 +26,16 @@ php bd/criar-bd.php
 php -S localhost:8000
 ```
 
-Abrir `http://localhost:8000`. O primeiro comando cria a base de dados `bd/coimbra360.sqlite` a partir de `bd/esquema.sql` e `bd/dados.sql`. Os eventos de exemplo usam datas relativas ao dia em que a base de dados é criada, por isso convém voltar a executá-lo antes de uma apresentação (apaga o que tiver sido submetido).
+Abrir `http://localhost:8000`. O primeiro comando cria a base de dados `bd/coimbra360.sqlite` a partir de `bd/esquema.sql`, `bd/dados.sql` e `bd/dados-reais.sql`. Os eventos são espetáculos reais de Coimbra, com datas fixas. Voltar a executar o comando apaga o que tiver sido submetido.
 
-Área de gestão: `http://localhost:8000/admin/entrar.php`, com o email `admin@coimbra360.pt` e a palavra-passe `coimbra360`.
+Área de gestão: `http://localhost:8000/admin/entrar.php`, com o email `admin@coimbra360.pt` e a palavra-passe `coimbra360`. Os dados do administrador estão em `admin/config.php`, com a palavra-passe guardada em hash.
 
 ## Estrutura do _website_
 
 O menu e o rodapé aparecem em todas as páginas, com o botão Publicar evento sempre em destaque. No telemóvel, o menu abre a partir do botão de menu.
 
 ```
-Menu: Início | Eventos | Explorar Coimbra | Trabalhar em Eventos | Favoritos | Publicar evento
+Menu: Início | Eventos | Explorar Coimbra | Mapa | Trabalhar em Eventos | Favoritos | Publicar evento
 
 index.php ............... pesquisa com calendário, agenda em destaque, categorias,
 │                         "Faz o teu plano", fim de semana, guias e trabalho em eventos
@@ -43,6 +43,7 @@ index.php ............... pesquisa com calendário, agenda em destaque, categori
 │   └── evento.php ...... foto, descrição, local, preço, bilhetes, favoritos
 │                         e sugestões "Perto do evento"
 ├── descobrir.php ....... guias da cidade e lugares a visitar
+├── mapa.php ............ locais no mapa e eventos de cada zona
 ├── trabalhar.php ....... oportunidades, candidatura e pedido de equipa
 ├── favoritos.php ....... eventos guardados pelo utilizador
 ├── publicar.php ........ formulário de submissão para aprovação
@@ -60,6 +61,7 @@ Pastas: `bd/` (base de dados SQLite e scripts), `inc/` (cabeçalho, rodapé, fun
 - "Perto do evento": sugestões ordenadas por distância
 - "Faz o teu plano": escolhe-se quando, o que apetece e o orçamento, e a agenda mostra os eventos que combinam
 - Guias "Explorar Coimbra" e lugares a visitar
+- Mapa com os locais dos eventos
 - Favoritos guardados na sessão do navegador
 - Formulário "Publicar evento", com validação, envio de fotografia e estado "pendente de aprovação"
 - Área "Trabalhar em Eventos": oportunidades, candidatura e pedido de equipa
@@ -68,7 +70,7 @@ Pastas: `bd/` (base de dados SQLite e scripts), `inc/` (cabeçalho, rodapé, fun
 
 ## Base de dados
 
-SQLite, com as tabelas `categorias`, `locais`, `eventos`, `sugestoes`, `guias`, `roteiro`, `lugares`, `oportunidades`, `candidaturas` e `administradores`. O esquema está em `bd/esquema.sql`.
+SQLite, com as tabelas `categorias`, `locais`, `eventos`, `sugestoes`, `guias`, `roteiro`, `lugares`, `oportunidades` e `candidaturas`. O esquema está em `bd/esquema.sql`.
 
 ## Esquemas
 

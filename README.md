@@ -17,63 +17,58 @@ O Coimbra 360 é uma plataforma que reúne num só lugar os eventos, a cultura e
 Permite pesquisar eventos por data ou categoria, ver o local, horário e preço, quando aplicável aceder ao _link_ oficial de bilhetes e encontrar sugestões perto de cada evento. 
 Inclui ainda guias da cidade, um mapa, um planeador de programas e uma área para organizadores publicarem eventos e pedirem staff para eventos.
 
+## Como executar
+
+Requisitos: PHP 8.0 ou superior, com as extensões `pdo_sqlite` e `mbstring`.
+
+```
+php bd/criar-bd.php
+php -S localhost:8000
+```
+
+Abrir `http://localhost:8000`. O primeiro comando cria a base de dados `bd/coimbra360.sqlite` a partir de `bd/esquema.sql` e `bd/dados.sql`. Os eventos de exemplo usam datas relativas ao dia em que a base de dados é criada, por isso convém voltar a executá-lo antes de uma apresentação (apaga o que tiver sido submetido).
+
+Área de gestão: `http://localhost:8000/admin/entrar.php`, com o email `admin@coimbra360.pt` e a palavra-passe `coimbra360`.
+
 ## Estrutura do _website_
 
-O menu aparece em todas as páginas, com o botão Publicar evento sempre em destaque. 
-No telemóvel, o menu abre a partir do botão de menu. 
-O rodapé, igual em todas as páginas, dando acesso às restantes páginas.
+O menu e o rodapé aparecem em todas as páginas, com o botão Publicar evento sempre em destaque. No telemóvel, o menu abre a partir do botão de menu.
 
 ```
-Menu: Início | Eventos | Explorar Coimbra | Mapa | Trabalhar em Eventos | Favoritos | Publicar evento
+Menu: Início | Eventos | Explorar Coimbra | Trabalhar em Eventos | Favoritos | Publicar evento
 
-Início ........................ pesquisa com calendário, agenda em destaque,
-│                               categorias, "Faz o teu plano", fim de semana e guias
-├── Eventos ................... agenda por dia, com pesquisa e filtros
-│   └── Detalhe do evento ..... foto, descrição, local, preço, bilhetes
-│                               e sugestões "Perto do evento"
-├── Explorar Coimbra .......... guias da cidade e lugares a visitar
-│   └── Guia .................. roteiro com os lugares recomendados
-├── Mapa ...................... eventos e lugares de interesse, com filtros,
-│                               para ver o que há à volta de cada evento
-├── Trabalhar em Eventos ...... oportunidades, candidatura e pedido de equipa
-├── Favoritos ................. eventos guardados pelo utilizador
-├── Publicar evento ........... formulário de submissão para aprovação
-└── Rodapé
-    ├── Sobre nós ............. o projeto, perfis de utilizador e créditos
-    ├── Contactos ............. formulário de contacto
-    ├── Área de gestão ........ aprovar ou rejeitar pedidos e ver mensagens
-    └── Privacidade ........... dados guardados no navegador
+index.php ............... pesquisa com calendário, agenda em destaque, categorias,
+│                         "Faz o teu plano", fim de semana, guias e trabalho em eventos
+├── eventos.php ......... agenda por dia, com pesquisa e filtros
+│   └── evento.php ...... foto, descrição, local, preço, bilhetes, favoritos
+│                         e sugestões "Perto do evento"
+├── descobrir.php ....... guias da cidade e lugares a visitar
+├── trabalhar.php ....... oportunidades, candidatura e pedido de equipa
+├── favoritos.php ....... eventos guardados pelo utilizador
+├── publicar.php ........ formulário de submissão para aprovação
+└── admin/ .............. entrar, painel, eventos, oportunidades e candidaturas
 ```
+
+Pastas: `bd/` (base de dados SQLite e scripts), `inc/` (cabeçalho, rodapé, funções e cartão de evento), `css/`, `js/`, `imagens/`, `uploads/eventos/` (fotografias enviadas) e `admin/`.
 
 ## Funcionalidades
 
-### Básicas
-
 - Agenda de eventos, por ordem cronológica e agrupada por dia
 - Pesquisa por palavra-chave, data e categoria, com calendário no "Quando?" e atalhos (hoje, amanhã, fim de semana, gratuitos)
+- Filtros na agenda por período, dia, categoria, zona e preço
 - Página de cada evento com foto, descrição, data, hora, local, preço, organizador e ligação para os bilhetes no site oficial
-- "Perto do evento": onde comer, cafés, o que visitar e o que fazer depois, ordenados por distância
-- Categorias e subcategorias de eventos
-- "Faz o teu plano": sugestão de programa a partir das preferências do utilizador
-- Mapa interativo com eventos e pontos de interesse
-- Guias "Explorar Coimbra"
-- Favoritos guardados no navegador e botão para partilhar o evento
-- Formulário "Publicar evento", com validação e estado "pendente de aprovação"
+- "Perto do evento": sugestões ordenadas por distância
+- "Faz o teu plano": escolhe-se quando, o que apetece e o orçamento, e a agenda mostra os eventos que combinam
+- Guias "Explorar Coimbra" e lugares a visitar
+- Favoritos guardados na sessão do navegador
+- Formulário "Publicar evento", com validação, envio de fotografia e estado "pendente de aprovação"
 - Área "Trabalhar em Eventos": oportunidades, candidatura e pedido de equipa
-- Área de gestão para aprovar ou rejeitar pedidos
-- Formulário de contactos
-- Navegação com menu, botão Voltar e caminho de navegação, com o site adaptado a computador e telemóvel
-- Acessibilidade (descrições nas imagens, navegação por teclado, formulários legíveis por leitores de ecrã)
+- Área de gestão, com login, para aprovar ou rejeitar eventos e oportunidades e ver as candidaturas
+- Site adaptado a computador e telemóvel, com descrições nas imagens, navegação por teclado e formulários legíveis por leitores de ecrã
 
+## Base de dados
 
-
-### Extras
-
-- Adicionar um evento ao calendário do telemóvel (Google Calendar, Apple)
-- Modo escuro
-- Filtro por preço máximo na agenda
-- Avaliações dos eventos e dos lugares pelos utilizadores, guardadas no navegador
-- Versão em inglês (PT | EN)
+SQLite, com as tabelas `categorias`, `locais`, `eventos`, `sugestoes`, `guias`, `roteiro`, `lugares`, `oportunidades`, `candidaturas` e `administradores`. O esquema está em `bd/esquema.sql`.
 
 ## Esquemas
 
@@ -105,7 +100,7 @@ Websites que serviram de referência e o que se aproveitou de cada um:
 - [Airbnb](https://www.airbnb.pt/): pesquisa numa só barra com vários campos e cartões grandes com fotografia.
 - [Time Out Portugal](https://www.timeout.pt/): agenda organizada por dias e secções de "o que fazer" com destaques.
 - [Eventbrite](https://www.eventbrite.pt/): página de evento com a informação prática e caixa de bilhetes com o botão de compra sempre visível.
-- [Google Maps](https://www.google.com/maps): mapa com pontos de interesse e distâncias a pé, usado no Mapa e em "Perto do evento".
+- [Google Maps](https://www.google.com/maps): mapa com pontos de interesse e distâncias a pé, usado em "Perto do evento".
 - [Visit Lisboa](https://www.visitlisboa.com/): guias da cidade e sugestões de lugares a visitar, base para Explorar Coimbra.
 - [Indeed](https://pt.indeed.com/): lista de oportunidades e formulário de candidatura, base para Trabalhar em Eventos.
 - [Coimbragenda](https://www.coimbragenda.pt/): agenda de eventos de Coimbra e organização por datas e categorias.

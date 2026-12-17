@@ -12,7 +12,7 @@ function cartao_evento($evento, $grande = false)
 ?>
 <a href="evento.php?id=<?= (int) $evento['id'] ?>" class="block space-y-4">
   <div class="relative">
-    <img src="<?= e($imagem) ?>" alt="<?= e($evento['titulo']) ?>" loading="lazy" class="<?= $grande ? 'foto-cartao-grande' : 'foto-cartao' ?>">
+    <img src="<?= e($imagem) ?>" alt="<?= e($evento['titulo']) ?>" class="<?= $grande ? 'foto-cartao-grande' : 'foto-cartao' ?>">
 <?php if ($marca): ?>
     <span class="marca-foto text-xs uppercase tracking-wider font-semibold"><?= $marca ?></span>
 <?php endif; ?>

@@ -14,16 +14,12 @@ const nomesMeses = [
   'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
 ];
 
-// Hoje, sem horas, para podermos comparar só os dias
 const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
 
-// Primeiro dia do mês que está a ser mostrado
 let mesAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-// Dia escolhido pelo utilizador (null = qualquer dia)
 let diaEscolhido = null;
 
-// Escreve a data como AAAA-MM-DD, o formato que o campo de data usa
 function escreverData(data) {
   const mes = String(data.getMonth() + 1).padStart(2, '0');
   const dia = String(data.getDate()).padStart(2, '0');
@@ -40,7 +36,6 @@ function fecharCalendario() {
   botaoQuando.setAttribute('aria-expanded', 'false');
 }
 
-// Escolhe o dia carregado, atualiza o texto do botão e o campo escondido
 function escolherDia(botaoDia) {
   const numero = Number(botaoDia.textContent);
   diaEscolhido = new Date(mesAtual.getFullYear(), mesAtual.getMonth(), numero);
@@ -49,14 +44,12 @@ function escolherDia(botaoDia) {
   desenharMes();
 }
 
-// Desenha o título e os dias do mês que está a ser mostrado
 function desenharMes() {
   const ano = mesAtual.getFullYear();
   const mes = mesAtual.getMonth();
   tituloMes.textContent = `${nomesMeses[mes]} ${ano}`;
 
   const diasNoMes = new Date(ano, mes + 1, 0).getDate();
-  // getDay() dá 0 ao domingo; assim a semana começa à segunda (0 = segunda)
   const posicaoDoDia1 = (new Date(ano, mes, 1).getDay() + 6) % 7;
 
   let linhas = '';
@@ -82,7 +75,6 @@ function desenharMes() {
 
     celulas += `<td class="celula-dia"><button type="button" class="${classes}"${desativado}>${dia}</button></td>`;
 
-    // Cada linha da tabela tem 7 dias
     if ((posicaoDoDia1 + dia) % 7 === 0) {
       linhas += `<tr>${celulas}</tr>`;
       celulas = '';
@@ -93,12 +85,10 @@ function desenharMes() {
   }
   corpoDias.innerHTML = linhas;
 
-  // Cada dia passa a escolher-se ao carregar nele
   corpoDias.querySelectorAll('button').forEach((botaoDia) => {
     botaoDia.addEventListener('click', () => escolherDia(botaoDia));
   });
 
-  // Não se pode voltar a meses que já passaram
   if (ano === hoje.getFullYear() && mes === hoje.getMonth()) {
     botaoAnterior.classList.add('invisible');
   } else {
@@ -106,7 +96,6 @@ function desenharMes() {
   }
 }
 
-// Carregar no botão abre ou fecha o calendário
 botaoQuando.addEventListener('click', () => {
   if (calendario.classList.contains('hidden')) {
     abrirCalendario();
@@ -134,7 +123,6 @@ botaoLimpar.addEventListener('click', () => {
 
 botaoFeito.addEventListener('click', fecharCalendario);
 
-// A tecla Escape fecha o calendário e devolve o foco ao botão
 document.addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape' && !calendario.classList.contains('hidden')) {
     fecharCalendario();
@@ -142,9 +130,7 @@ document.addEventListener('keydown', (evento) => {
   }
 });
 
-// Carregar fora do calendário também o fecha
 document.addEventListener('click', (evento) => {
-  // Ao escolher um dia, os dias são redesenhados e o botão carregado deixa de existir na página
   if (!evento.target.isConnected) {
     return;
   }

@@ -1,0 +1,4 @@
+uploads/eventos/*
+!uploads/eventos/.gitkeep
+node_modules/
+.DS_Store

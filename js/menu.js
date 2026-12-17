@@ -14,7 +14,6 @@ function fecharMenu() {
   icone.textContent = '☰';
 }
 
-// Clicar no botão alterna entre aberto e fechado
 botao.addEventListener('click', () => {
   const aberto = botao.getAttribute('aria-expanded') === 'true';
   if (aberto) {

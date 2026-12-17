@@ -1,15 +1,15 @@
+html{ overflow-y: scroll; }
+
 *{
-    font-family: 'Public Sans', Verdana, Geneva, Tahoma, sans-serif;
+    font-family: 'Public Sans', Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
 
-/* Títulos e datas */
 h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     font-family: 'Newsreader', Georgia, serif;
     font-weight: 500;
 }
 
-/* Cores */
 .fundo-creme{ background-color: #FBF8F4; }
 .fundo-areia{ background-color: #F6E3DA; }
 .fundo-azul{ background-color: #CBD9E3; }
@@ -18,10 +18,20 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
 .texto-grafite{ color: #2F4552; }
 .texto-terracota{ color: #A9583A; }
 
-/* Ligação do menu da página atual */
+.link-menu{
+    background-image: linear-gradient(#A9583A, #A9583A);
+    background-origin: content-box;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0 2px;
+    transition: background-size 0.3s ease, color 0.3s ease;
+}
+.link-menu:hover,
+.link-ativo{
+    background-size: 100% 2px;
+}
 .link-ativo{
     color: #A9583A;
-    text-decoration: underline;
 }
 
 .menu-ativo{
@@ -41,11 +51,9 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
 }
 .botao-terracota-claro:hover{ background-color: #EBBDA7; }
 
-/* Logótipo */
 .logo{ height: 40px; width: auto; }
 .logo-rodape{ height: 90px; width: auto; }
 
-/* Imagem principal com o texto por cima */
 #destaque{
     position: relative;
     height: 480px;
@@ -83,14 +91,7 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     font-size: 1.05rem;
     line-height: 1.5rem;
 }
-.destaque-credito{
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    color: white;
-}
 
-/* A caixa de pesquisa sobe e fica por cima do fundo da imagem */
 .caixa-pesquisa{
     position: relative;
     margin-top: -70px;
@@ -103,7 +104,24 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     font-size: 1rem;
 }
 
-/* Calendário da agenda */
+.campo{
+    display: block;
+    width: 100%;
+    padding: .5rem .75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: .25rem;
+    background-color: #f8fafc;
+}
+
+.cabecalho-seccao{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: .5rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid #cbd5e1;
+}
+
 .mes-calendario{ font-family: 'Newsreader', Georgia, serif; }
 .celula-dia{ height: 40px; }
 .dia-calendario{
@@ -135,7 +153,6 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     background-color: #A9583A;
 }
 
-/* Cartões de evento */
 .foto-cartao{
     display: block;
     width: 100%;
@@ -160,7 +177,11 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     border-radius: 6px;
     background-color: white;
 }
-.bloco-data{ width: 44px; }
+.cartao-data{
+    display: grid;
+    grid-template-columns: 2.75rem 1px 1fr;
+    gap: .75rem;
+}
 .dia{
     font-size: 1.9rem;
     line-height: 2rem;
@@ -170,7 +191,6 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     background-color: #E2D6CC;
 }
 
-/* Outras fotografias */
 .foto-categoria{
     display: block;
     width: 100%;
@@ -201,24 +221,17 @@ h1, h2, h3, .dia, .destaque-titulo, .titulo-evento{
     background-color: #EEF1F3;
 }
 
-/* Página do evento */
 .titulo-evento{
     font-size: 2.2em;
     line-height: 1.1em;
 }
 .linha-info{
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 130px 1fr;
     gap: 4px 16px;
     padding: 12px 0;
 }
-.rotulo-info{
-    width: 130px;
-    padding: 4px 0 0 0;
-}
 
-
-/* Ecrãs maiores */
 @media(min-width: 648px){
     .destaque-titulo{ font-size: 4em; }
     .destaque-descricao{ width: 70%; }

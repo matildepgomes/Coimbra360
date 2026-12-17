@@ -25,3 +25,10 @@ INSERT INTO eventos (titulo, categoria_id, subcategoria, descricao, data, hora, 
 ('Tó Trips & Fake Latinos', 1, 'Guitarra', 'Tó Trips junta a guitarra à bateria, ao contrabaixo e ao violoncelo dos Fake Latinos, no TAGV.', '2027-01-29', '21:30', 5, 12, 0, 'imagens/paco-das-escolas.jpg', 'https://tagv.bol.pt/', 'Teatro Académico de Gil Vicente', NULL, 'aprovado'),
 ('Joep Beving', 1, 'Piano', 'O pianista e compositor neerlandês Joep Beving apresenta-se no Teatro Académico de Gil Vicente.', '2027-01-30', '21:30', 5, 25, 0, 'imagens/biblioteca-joanina.jpg', 'https://tagv.bol.pt/', 'Teatro Académico de Gil Vicente', NULL, 'aprovado'),
 ('Raphael Ghanem: O Rugido do Leão', 2, 'Stand-up', 'Espetáculo de stand-up comedy de Raphael Ghanem no Teatro Académico de Gil Vicente.', '2027-02-11', '21:30', 5, NULL, 0, 'imagens/rua-quebra-costas.jpg', 'https://tagv.bol.pt/', 'Teatro Académico de Gil Vicente', NULL, 'aprovado');
+
+
+INSERT INTO eventos (titulo, categoria_id, subcategoria, descricao, data, hora, local_id, preco, preco_desde, imagem, link_bilhetes, organizador, email, estado) VALUES
+('Milhanas', 1, 'Pop', 'Concerto de Milhanas no Teatro Académico de Gil Vicente.', '2027-02-05', '21:30', 5, NULL, 0, 'imagens/coimbra-vista.jpg', 'https://tagv.bol.pt/', 'Teatro Académico de Gil Vicente', NULL, 'aprovado'),
+('Nena: Debaixo de água, contigo', 1, 'Pop', 'Nena apresenta a digressão do novo disco, Debaixo de água, contigo, no Convento São Francisco.', '2027-02-25', '21:30', 8, NULL, 0, 'imagens/convento-sao-francisco.jpg', 'https://www.coimbraconvento.pt/pt/agenda/', 'Convento São Francisco', NULL, 'aprovado'),
+('Expresso Transatlântico', 1, 'Rock', 'Concerto dos Expresso Transatlântico no Salão Brazil, na Baixa de Coimbra.', '2027-02-27', '22:00', 3, NULL, 0, 'imagens/igreja-santa-cruz-azulejos.jpg', NULL, 'Salão Brazil', NULL, 'aprovado'),
+('Link do Zap', 1, 'Rock', 'Concerto dos Link do Zap no Salão Brazil, na Baixa de Coimbra.', '2027-03-06', '22:00', 3, NULL, 0, 'imagens/rua-quebra-costas.jpg', NULL, 'Salão Brazil', NULL, 'aprovado');
